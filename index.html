@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DoJun Kim</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #1a0810;
+      --text: #e8d5d8;
+      --muted: #b09498;
+      --accent: #c4485a;
+      --nav-inactive: #6b4a50;
+      --hover-bg: #2a1018;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+    }
+
+    /* ── 전체 레이아웃 ── */
+    .container {
+      display: flex;
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 0 clamp(24px, 5vw, 60px);
+      gap: clamp(32px, 5vw, 80px);
+    }
+
+    /* ── 왼쪽 고정 패널 ── */
+    .left {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: clamp(260px, 33%, 380px);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between; /* 상단 이름 / 중간 네비 / 하단 아이콘 */
+      padding: clamp(48px, 7vh, 80px) 0;
+    }
+
+    /* 상단 — 이름 + 소개 */
+    .left-top h1 {
+      font-size: 44px;
+      font-weight: bold;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .left-top h3 {
+      font-size: 18px;
+      color: var(--text);
+      font-weight: bold;
+      margin-bottom: 16px;
+      letter-spacing: 0;
+    }
+
+    .left-top p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 260px;
+    }
+
+    /* 중간 — 네비게이션 */
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: var(--nav-inactive);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      transition: color 0.3s;
+    }
+
+    nav a .line {
+      height: 1px;
+      background: var(--nav-inactive);
+      width: 28px;
+      transition: width 0.3s, background 0.3s;
+    }
+
+    nav a.active,
+    nav a:hover {
+      color: var(--text);
+    }
+
+    nav a.active .line,
+    nav a:hover .line {
+      width: 56px;
+      background: var(--accent);
+    }
+
+    /* 하단 — 소셜 아이콘 */
+    .social-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .social-links a {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      opacity: 0.6;
+      transition: transform 0.2s, opacity 0.2s;
+      display: inline-block;
+    }
+
+    .social-links a:hover {
+      transform: translateY(-3px);
+      opacity: 1;
+    }
+
+    .social-links img {
+      width: 26px;
+      height: 26px;
+      position: absolute;
+      top: 0; left: 0;
+      transition: opacity 0.2s;
+    }
+
+    .icon-hover { opacity: 0; }
+    .social-links a:hover .icon-default { opacity: 0; }
+    .social-links a:hover .icon-hover { opacity: 1; }
+
+    /* ── 오른쪽 스크롤 영역 ── */
+    .right {
+      flex: 1;
+      padding: 80px 0 120px;
+    }
+
+    section {
+      margin-bottom: 120px;
+      scroll-margin-top: 80px;
+    }
+
+    /* ── ABOUT ── */
+    .about-text p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .about-text p span {
+      color: var(--text);
+      font-weight: bold;
+    }
+
+    /* ── EXPERIENCE ── */
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: sans-serif;
+      margin-bottom: 36px;
+    }
+
+    .exp-item {
+      display: flex;
+      gap: 28px;
+      margin-bottom: 48px;
+      padding: 20px;
+      border-radius: 6px;
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    .exp-item:hover { background: var(--hover-bg); }
+
+    .exp-year {
+      font-size: 11px;
+      color: var(--nav-inactive);
+      letter-spacing: 1px;
+      min-width: 100px;
+      padding-top: 3px;
+      font-family: sans-serif;
+      line-height: 1.6;
+    }
+
+    .exp-content h4 {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: bold;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .exp-content h4 .company {
+      color: var(--accent);
+    }
+
+    .exp-content p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: var(--accent);
+      background: #2e0f1a;
+      border: 1px solid #4a1525;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-family: sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── PROJECTS ── */
+    .project-item {
+      display: flex;
+      gap: 28px;
+      margin-bottom: 48px;
+      padding: 20px;
+      border-radius: 6px;
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    .project-item:hover { background: var(--hover-bg); }
+
+    .project-num {
+      font-size: 11px;
+      color: var(--nav-inactive);
+      min-width: 100px;
+      padding-top: 3px;
+      font-family: sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .project-content h4 {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .project-content p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    /* ── 반응형 ── */
+
+    /* 중간 화면 (태블릿, 좁은 노트북) */
+    @media (max-width: 1024px) {
+      .left-top h1 { font-size: 36px; }
+      .left-top h3 { font-size: 15px; }
+      .exp-year, .project-num { min-width: 80px; }
+    }
+
+    /* 작은 화면 (모바일) */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        padding: 0 24px;
+        gap: 0;
+      }
+      .left {
+        position: static;
+        height: auto;
+        width: 100%;
+        padding: 60px 0 40px;
+        gap: 40px;
+      }
+      .left-top h1 { font-size: 36px; }
+      .right { padding: 20px 0 80px; }
+      .exp-item, .project-item { flex-direction: column; gap: 8px; }
+      .exp-year, .project-num { min-width: auto; }
+    }
+
+    /* 아주 작은 화면 */
+    @media (max-width: 480px) {
+      .left-top h1 { font-size: 28px; }
+      .left-top h3 { font-size: 13px; }
+    }
+    /* 호버시 다른 항목 흐리게 */
+.right:has(.exp-item:hover) .exp-item:not(:hover),
+.right:has(.project-item:hover) .project-item:not(:hover) {
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+
+.exp-item, .project-item {
+  transition: background 0.2s, opacity 0.2s;
+}
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 왼쪽 고정 패널 -->
+  <aside class="left">
+
+    <!-- 상단: 이름 + 소개 -->
+    <div class="left-top">
+      <h1>DoJun Kim</h1>
+      <h3>AI-Driven Biosensor Engineer</h3>
+      <p>I build biosensor systems and machine learning pipelines for non-invasive health monitoring.</p>
+    </div>
+
+    <!-- 중간: 네비게이션 -->
+    <nav>
+      <a href="#about" class="active">
+        <span class="line"></span>
+        About
+      </a>
+      <a href="#experience">
+        <span class="line"></span>
+        Experience
+      </a>
+      <a href="#projects">
+        <span class="line"></span>
+        Projects
+      </a>
+    </nav>
+
+    <!-- 하단: 소셜 아이콘 -->
+    <div class="social-links">
+      <a href="https://github.com/kllerredstars" target="_blank">
+        <img class="icon-default" src="icons/github.png" alt="GitHub">
+        <img class="icon-hover" src="icons/github-hover.png" alt="GitHub">
+      </a>
+      <a href="https://linkedin.com/in/dojun-kim-2334b5272/" target="_blank">
+        <img class="icon-default" src="icons/linkedin.png" alt="LinkedIn">
+        <img class="icon-hover" src="icons/linkedin-hover.png" alt="LinkedIn">
+      </a>
+      <a href="https://instagram.com/dojun.g/" target="_blank">
+        <img class="icon-default" src="icons/instagram.png" alt="Instagram">
+        <img class="icon-hover" src="icons/instagram-hover.png" alt="Instagram">
+      </a>
+      <a href="mailto:redstars1022@gmail.com">
+        <img class="icon-default" src="icons/email.png" alt="Email">
+        <img class="icon-hover" src="icons/email-hover.png" alt="Email">
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- 오른쪽 스크롤 영역 -->
+  <main class="right">
+
+    <section id="about">
+      <div class="about-text">
+        <p>
+          I'm an undergraduate student in <span>Optical Mechatronics Engineering</span>
+          at Pusan National University, conducting biosensor research at the
+          <span>Integrated Biosensor Systems Lab (IBSL)</span> under Professor Seung-Cheol Chang.
+        </p>
+        <p>
+          My current focus is a <span>PPG-based non-invasive blood glucose prediction system</span>
+          as my capstone thesis — spanning Arduino hardware design, Python-based
+          feature extraction, and XGBoost machine learning models.
+        </p>
+        <p>
+          Outside the lab, I'm into specialty coffee, audiophile equipment, and fashion.
+        </p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-title">Experience</div>
+
+      <div class="exp-item">
+        <div class="exp-year">2026.06 — Present</div>
+        <div class="exp-content">
+          <h4>Undergraduate Researcher · <span class="company">IBSL, Pusan National University</span></h4>
+          <p>Conducting biosensor research under Professor Seung-Cheol Chang. Designing and developing a PPG sensor-based non-invasive blood glucose monitoring system end-to-end.</p>
+          <div class="tags">
+            <span class="tag">PPG</span>
+            <span class="tag">Arduino</span>
+            <span class="tag">Python</span>
+            <span class="tag">XGBoost</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-year">2022 — Present</div>
+        <div class="exp-content">
+          <h4>B.S. Student · <span class="company">Pusan National University</span></h4>
+          <p>Studying Optical Mechatronics Engineering with coursework in semiconductor devices, thin film engineering, signals & systems, and fluid mechanics.</p>
+          <div class="tags">
+            <span class="tag">MEMS</span>
+            <span class="tag">Thin Film</span>
+            <span class="tag">Signal Processing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-year">2018 — 2022</div>
+        <div class="exp-content">
+          <h4>Graduate · <span class="company">Busan Science High School</span></h4>
+          <p>Completed a 4-year science-focused curriculum with emphasis on mathematics, physics, and engineering fundamentals.</p>
+          <div class="tags">
+            <span class="tag">Mathematics</span>
+            <span class="tag">Physics</span>
+            <span class="tag">Science</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="projects">
+      <div class="section-title">Projects</div>
+
+      <div class="project-item">
+        <div class="project-num">01</div>
+        <div class="project-content">
+          <h4>PPG-Based Non-Invasive Blood Glucose Prediction</h4>
+          <p>End-to-end system using Arduino + PSL-iPPG2C sensor for PPG signal acquisition, 11 morphological feature extraction in Python, and XGBoost regression/classification with SMOTE oversampling. Submitted to an undergraduate research competition.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">XGBoost</span>
+            <span class="tag">SMOTE</span>
+            <span class="tag">Arduino</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-num">02</div>
+        <div class="project-content">
+          <h4>MEMS Wearable Ring Sensor (PPG + FSR)</h4>
+          <p>Proposed design for a ring-type wearable sensor combining PPG and FSR for simultaneous pulse and pressure sensing. Analyzed surface/bulk micromachining and DRIE fabrication processes.</p>
+          <div class="tags">
+            <span class="tag">MEMS</span>
+            <span class="tag">FSR</span>
+            <span class="tag">Wearable</span>
+            <span class="tag">DRIE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-num">03</div>
+        <div class="project-content">
+          <h4>4-Element Windkessel Blood Pressure Model</h4>
+          <p>Implemented and analyzed the 4-element Windkessel cardiovascular model in MATLAB using five different solution methods as part of a Signals & Systems semester project.</p>
+          <div class="tags">
+            <span class="tag">MATLAB</span>
+            <span class="tag">Simulink</span>
+            <span class="tag">Signal Processing</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const id = entry.target.getAttribute('id');
+        const activeLink = document.querySelector(`nav a[href="#${id}"]`);
+        if (activeLink) activeLink.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(section => observer.observe(section));
+  const spotlight = document.createElement('div');
+  spotlight.style.cssText = `
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    transition: background 0.1s;
+  `;
+  document.body.appendChild(spotlight);
+
+  document.addEventListener('mousemove', (e) => {
+    spotlight.style.background = `
+      radial-gradient(
+        600px circle at ${e.clientX}px ${e.clientY}px,
+        rgba(196, 72, 90, 0.15),
+        transparent 80%
+      )
+    `;
+  });
+
+</script>
+
+</body>
+</html>
