@@ -272,6 +272,25 @@
       margin-bottom: 12px;
     }
 
+    /* ── PROJECTS EMPTY STATE ── */
+    .projects-empty {
+      padding: 40px 20px;
+      border: 1px dashed #4a1525;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    .projects-empty span {
+      display: block;
+      color: var(--text);
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
     /* ── 반응형 ── */
 
     /* 중간 화면 (태블릿, 좁은 노트북) */
@@ -439,45 +458,9 @@
     <section id="projects">
       <div class="section-title">Projects</div>
 
-      <div class="project-item">
-        <div class="project-num">01</div>
-        <div class="project-content">
-          <h4>PPG-Based Non-Invasive Blood Glucose Prediction</h4>
-          <p>End-to-end system using Arduino + PSL-iPPG2C sensor for PPG signal acquisition, 11 morphological feature extraction in Python, and XGBoost regression/classification with SMOTE oversampling. Submitted to an undergraduate research competition.</p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">XGBoost</span>
-            <span class="tag">SMOTE</span>
-            <span class="tag">Arduino</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-item">
-        <div class="project-num">02</div>
-        <div class="project-content">
-          <h4>MEMS Wearable Ring Sensor (PPG + FSR)</h4>
-          <p>Proposed design for a ring-type wearable sensor combining PPG and FSR for simultaneous pulse and pressure sensing. Analyzed surface/bulk micromachining and DRIE fabrication processes.</p>
-          <div class="tags">
-            <span class="tag">MEMS</span>
-            <span class="tag">FSR</span>
-            <span class="tag">Wearable</span>
-            <span class="tag">DRIE</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-item">
-        <div class="project-num">03</div>
-        <div class="project-content">
-          <h4>4-Element Windkessel Blood Pressure Model</h4>
-          <p>Implemented and analyzed the 4-element Windkessel cardiovascular model in MATLAB using five different solution methods as part of a Signals & Systems semester project.</p>
-          <div class="tags">
-            <span class="tag">MATLAB</span>
-            <span class="tag">Simulink</span>
-            <span class="tag">Signal Processing</span>
-          </div>
-        </div>
+      <div class="projects-empty">
+        <span>Coming Soon</span>
+        Projects are currently in progress and will be added here shortly.
       </div>
 
     </section>
